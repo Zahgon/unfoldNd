@@ -52,62 +52,10 @@ class UnfoldTransposeNd(torch.nn.Module):
         Link:
             https://github.com/pytorch/pytorch/blob/febff45900e57d3e05ee72c1ecfe7d4fcbc582d9/torch/nn/modules/conv.py#L606-L644. # noqa: B950
         """
-        # get convolution operation
-        batch_size_and_in_channels_dims = 2
-        N = input.dim() - batch_size_and_in_channels_dims
-
-        # get _output_padding
-        kernel_size = _tuple(kernel_size, N)
-        stride = _tuple(stride, N)
-        padding = _tuple(padding, N)
-        dilation = _tuple(dilation, N)
-
-        if output_size is None:
-            return _tuple(self._output_padding, N)
-
-        self_dummy = None
-
-        # the signature of _output padding changed between torch==1.11.1 and 1.12.0
-        if TORCH_VERSION_AT_LEAST_1_12_0:
-            return torch.nn.modules.conv._ConvTransposeNd._output_padding(
-                self_dummy,
-                input,
-                output_size,
-                stride,
-                padding,
-                kernel_size,
-                N,
-                dilation=dilation,
-            )
-
-        return torch.nn.modules.conv._ConvTransposeNd._output_padding(
-            self_dummy,
-            input,
-            output_size,
-            stride,
-            padding,
-            kernel_size,
-            dilation=dilation,
-        )
+        pass
 
     def forward(self, input, output_size=None):
-        output_padding = self._get_output_padding(
-            input,
-            output_size,
-            self._stride,
-            self._padding,
-            self._kernel_size,
-            self._dilation,
-        )
-
-        return unfold_transposeNd(
-            input,
-            self._kernel_size,
-            stride=self._stride,
-            padding=self._padding,
-            output_padding=output_padding,
-            dilation=self._dilation,
-        )
+        pass
 
 
 def unfold_transposeNd(

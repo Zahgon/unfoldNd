@@ -23,13 +23,7 @@ class UnfoldNd(torch.nn.Module):
         self._stride = stride
 
     def forward(self, input):
-        return unfoldNd(
-            input,
-            self._kernel_size,
-            dilation=self._dilation,
-            padding=self._padding,
-            stride=self._stride,
-        )
+        pass
 
 
 def unfoldNd(input, kernel_size, dilation=1, padding=0, stride=1):

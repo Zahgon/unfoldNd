@@ -27,14 +27,7 @@ class FoldNd(torch.nn.Module):
         self._stride = stride
 
     def forward(self, input):
-        return foldNd(
-            input,
-            self._output_size,
-            self._kernel_size,
-            dilation=self._dilation,
-            padding=self._padding,
-            stride=self._stride,
-        )
+        pass
 
 
 def foldNd(input, output_size, kernel_size, dilation=1, padding=0, stride=1):
